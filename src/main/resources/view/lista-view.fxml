@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="TOP_CENTER" spacing="20" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="EmpresaEnvios.controller.ListaController">
+
+    <padding>
+        <Insets bottom="20" left="25" right="25" top="20" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label styleClass="header-label" text="Taller de Computadores" />
+    </HBox>
+
+    <TableView fx:id="tablaEnvios" prefHeight="320" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="70" style="-fx-alignment: CENTER;" text="ID" />
+            <TableColumn fx:id="colClienteRemitente" prefWidth="150" text="ClienteRemitente" />
+            <TableColumn fx:id="colTipoEnvio" prefWidth="150" text="TipoEnvio" />
+            <TableColumn fx:id="colCostobase" prefWidth="150" style="-fx-alignment: CENTER-RIGHT;" text="Precio Final" />
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+        </columnResizePolicy>
+    </TableView>
+
+    <HBox alignment="CENTER_RIGHT" spacing="12">
+        <Button defaultButton="true" onAction="#abrirFormulario" text="Nuevo Registro" />
+        <Button onAction="#editarEnvio" text="Editar" />
+        <Button onAction="#eliminarEnvio" style="-fx-background-color: #c53030;" text="Eliminar" />
+    </HBox>
+</VBox>

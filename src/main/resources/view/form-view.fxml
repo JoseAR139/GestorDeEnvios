@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.String?>
+
+<VBox alignment="CENTER" spacing="15" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="EmpresaEnvios.controller.FormController">
+
+    <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Registro de Servicio Técnico - Computadores" />
+    <GridPane alignment="CENTER" hgap="10" vgap="10">
+        <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+
+        <Label text="TipoEnvio:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <ComboBox fx:id="cmbMarca" promptText="Seleccione el tipo de envio" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Local" />
+                    <String fx:value="Fuera del sector" />
+
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Label text="Precio Base:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="txtPrecio" promptText="Ingrese precio base" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Precio Base:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <TextField fx:id="txtPrecio" promptText="Ingrese precio base" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Mantención:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <TextField fx:id="txtMantencion" promptText="Ej: Cambio de ventilador" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+    </GridPane>
+
+    <Label fx:id="lblMensaje" styleClass="label-error" />
+
+    <HBox alignment="CENTER" spacing="15">
+        <Button onAction="#guardarEnvio" text="Guardar" />
+        <Button onAction="#volverLista" style="-fx-background-color:#757575" text="Volver" />
+    </HBox>
+</VBox>
