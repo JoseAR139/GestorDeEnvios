@@ -3,7 +3,7 @@ package EmpresaEnvios.app;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-public class MainApp {
+public class MainApp extends Application{
     @Override
     public void init(){
         System.out.println("init(): Inicio de aplicación");
