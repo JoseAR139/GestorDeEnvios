@@ -21,7 +21,7 @@ public class ListaController {
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colClienteRemitente.setCellValueFactory(new PropertyValueFactory<>("clienteRemitente"));
         colTipoEnvio.setCellValueFactory(new PropertyValueFactory<>("tipoEnvio"));
-        colCostobase.setCellValueFactory(new PropertyValueFactory<>("costo base"));
+        colCostobase.setCellValueFactory(new PropertyValueFactory<>("costoBase"));
 
         tablaEnvio.setItems(EnvioRepository.getEnvios());
     }
