@@ -1,6 +1,7 @@
 module EmpresaDeEnvios {
     requires java.sql;
-    requires javafx.base;
+    requires javafx.controls;
+    requires javafx.fxml;
 
     opens EmpresaEnvios.app to javafx.fxml;
     opens EmpresaEnvios.controller to javafx.fxml;
