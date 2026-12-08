@@ -32,7 +32,7 @@ public class FormController {
         String tipoEnvio = txtTipoEnvio.getText().trim();
         String costoBaseTexto = txtCostoBase.getText().trim();
         if(clienteRemitente.isEmpty()) {
-            lblMensaje.setText("El paciente es obligatorio");
+            lblMensaje.setText("El Cliente remitente es obligatorio");
             return;
         }
         int costoBase;
@@ -55,10 +55,10 @@ public class FormController {
             envioActual.setCostoBase(costoBase);
             EnvioRepository.actualizar(envioActual);
         }
-        AppNavigator.showView("lista-view.fxml","Listado de Clinica");
+        AppNavigator.showView("lista-view.fxml","Listado de Envios");
     }
     @FXML
     private void  volverLista(){
-        AppNavigator.showView("lista-view.fxml","Listado de Clinicas");
+        AppNavigator.showView("lista-view.fxml","Listado de Envios");
     }
 }
