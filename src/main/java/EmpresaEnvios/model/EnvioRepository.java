@@ -6,22 +6,21 @@ import javafx.collections.ObservableList;
 import java.sql.*;
 
 public class EnvioRepository {
-    public static final ObservableList<Envio> envios =
-            FXCollections.observableArrayList(
-                    new Envio(1,"jos","Local",3000)
-            );
+
+    // 1. Lee todos los envíos de la base, con el nombre de su cliente
     public static ObservableList<Envio> getEnvios(){
-        ObservableList<Envio> Envios = FXCollections.observableArrayList();
-        String sql = "select id, clienteRemitente, tipoEnvio, costoBase from clinica";
+        ObservableList<Envio> envios = FXCollections.observableArrayList();
+        String sql = "select e.codigo, c.nombre, e.tipo, e.costo_base " +
+                     "from envios e join clientes c on e.cliente_id = c.id";
         try(Connection conn = Conexion.getConexion();
             PreparedStatement stmt = conn.prepareStatement(sql);
             ResultSet rs = stmt.executeQuery()){
             while(rs.next()){
-                Envios.add(new Envio(
-                        rs.getInt("id"),
-                        rs.getString("clienteRemitente"),
-                        rs.getString("tipoEnvio"),
-                        rs.getInt("valor")
+                envios.add(new Envio(
+                        rs.getString("codigo"),
+                        rs.getString("nombre"),
+                        rs.getString("tipo"),
+                        rs.getInt("costo_base")
                 ));
             }
         }catch (SQLException e){
@@ -29,45 +28,46 @@ public class EnvioRepository {
         }
         return envios;
     }
+
+    // 2. Guarda un envío nuevo (el estado queda en 'Recibido' por defecto)
     public static void agregar(Envio envio){
-        String sql = "insert into envio (clienteRemitente,tipoEnvio,costoBase) values(?,?,?)";
-        try(Connection conn = Conexion.getConexion();
-            PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
-
-            stmt.setString(1,envio.getClienteRemitente());
-            stmt.setString(2,envio.getTipoEnvio());
-            stmt.setInt(3,envio.getCostoBase());
-            stmt.executeUpdate();
-            try(ResultSet keys = stmt.getGeneratedKeys()){
-                if(keys.next()){
-                    envio.setId(keys.getInt(1));
-                }
-            }
-
-        }catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-    public static void actualizar(Envio envioEditado){
-        String sql = "update envio set clienteRemitente = ?,tipoEnvio= ?, costoBase = ? where id = ?";
+        String sql = "insert into envios (codigo, cliente_id, tipo, costo_base) " +
+                     "values (?, (select id from clientes where nombre = ?), ?, ?)";
         try(Connection conn = Conexion.getConexion();
             PreparedStatement stmt = conn.prepareStatement(sql)){
 
-            stmt.setString(1,envioEditado.getClienteRemitente());
-            stmt.setString(2,envioEditado.getTipoEnvio());
-            stmt.setInt(3,envioEditado.getCostoBase());
-            stmt.setInt(4,envioEditado.getId());
-
+            stmt.setString(1, envio.getCodigo());
+            stmt.setString(2, envio.getClienteRemitente());
+            stmt.setString(3, envio.getTipoEnvio());
+            stmt.setInt(4, envio.getCostoBase());
             stmt.executeUpdate();
         }catch (SQLException e){
             e.printStackTrace();
         }
     }
-    public static void eliminar(Envio envio){
-        String sql = "delete from envio where id = ?";
+
+    // 3. Modifica un envío existente (el código no se edita)
+    public static void actualizar(Envio envioEditado){
+        String sql = "update envios set tipo = ?, costo_base = ? where codigo = ?";
         try(Connection conn = Conexion.getConexion();
-            PreparedStatement stmt  = conn.prepareStatement(sql)){
-            stmt.setInt(1,envio.getId());
+            PreparedStatement stmt = conn.prepareStatement(sql)){
+
+            stmt.setString(1, envioEditado.getTipoEnvio());
+            stmt.setInt(2, envioEditado.getCostoBase());
+            stmt.setString(3, envioEditado.getCodigo());
+            stmt.executeUpdate();
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+    }
+
+    // 4. Borra un envío por su código
+    public static void eliminar(Envio envio){
+        String sql = "delete from envios where codigo = ?";
+        try(Connection conn = Conexion.getConexion();
+            PreparedStatement stmt = conn.prepareStatement(sql)){
+
+            stmt.setString(1, envio.getCodigo());
             stmt.executeUpdate();
         }catch (SQLException e){
             e.printStackTrace();
