@@ -9,16 +9,15 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import EmpresaEnvios.app.AppNavigator;
 
 public class ListaController {
-    @FXML
-    private TableView<Envio> tablaEnvio;
-    @FXML private TableColumn<Envio,Integer> colId;
+    @FXML private TableView<Envio> tablaEnvio;
+    @FXML private TableColumn<Envio,String> colCodigo;
     @FXML private TableColumn<Envio,String> colClienteRemitente;
     @FXML private TableColumn<Envio,String> colTipoEnvio;
     @FXML private TableColumn<Envio,Integer> colCostobase;
 
     @FXML
     public void initialize(){
-        colId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         colClienteRemitente.setCellValueFactory(new PropertyValueFactory<>("clienteRemitente"));
         colTipoEnvio.setCellValueFactory(new PropertyValueFactory<>("tipoEnvio"));
         colCostobase.setCellValueFactory(new PropertyValueFactory<>("costoBase"));
@@ -33,7 +32,7 @@ public class ListaController {
     private void editarEnvio(){
         Envio seleccionado = tablaEnvio.getSelectionModel().getSelectedItem();
         if(seleccionado != null){
-            AppNavigator.showViewWithData("form-view.fxml","Editar paciente",seleccionado);
+            AppNavigator.showViewWithData("form-view.fxml","Editar Envio",seleccionado);
         }
     }
     @FXML
