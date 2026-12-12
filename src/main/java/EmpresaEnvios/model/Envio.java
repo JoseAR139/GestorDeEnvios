@@ -2,18 +2,28 @@ package EmpresaEnvios.model;
 
 public class Envio extends ValorEnvio {
     private String codigo;
-    private String clienteRemitente;
+    private Cliente cliente;
     private String tipoEnvio;
+    private String estado;
 
-    public Envio(String codigo, String clienteRemitente, String tipoEnvio, int costoBase) {
+    public Envio(String codigo, Cliente cliente, String tipoEnvio, int costoBase, String estado) {
         super(costoBase);
         this.codigo = codigo;
-        this.clienteRemitente = clienteRemitente;
+        this.cliente = cliente;
         this.tipoEnvio = tipoEnvio;
+        this.estado = estado;
     }
+
     public String getCodigo() { return codigo; }
-    public String getClienteRemitente() { return clienteRemitente; }
-    public void setClienteRemitente(String clienteRemitente) { this.clienteRemitente = clienteRemitente; }
+
+    public Cliente getCliente() { return cliente; }
+
+    // La tabla muestra el nombre del cliente
+    public String getClienteRemitente() { return cliente.getNombre(); }
+
     public String getTipoEnvio() { return tipoEnvio; }
     public void setTipoEnvio(String tipoEnvio) { this.tipoEnvio = tipoEnvio; }
+
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
 }
