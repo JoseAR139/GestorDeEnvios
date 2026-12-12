@@ -1,70 +1,81 @@
 package EmpresaEnvios.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import EmpresaEnvios.app.AppNavigator;
+import EmpresaEnvios.model.Cliente;
 import EmpresaEnvios.model.Envio;
 import EmpresaEnvios.model.EnvioRepository;
 
 public class FormController {
     @FXML private TextField txtCodigo;
     @FXML private TextField txtClienteRemitente;
-    @FXML private TextField txtTipoEnvio;
-    @FXML private TextField txtCostoBase;
     @FXML private TextField txtTelefono;
+    @FXML private ComboBox<String> cmbTipoEnvio;
+    @FXML private TextField txtCostoBase;
+    @FXML private ComboBox<String> cmbEstado;
     @FXML private Label lblMensaje;
 
-    // Método para recibir el envío si se va a editar
     private Envio envioActual = null;
+
+    // 1. Opciones fijas de las listas desplegables
+    @FXML
+    public void initialize(){
+        cmbTipoEnvio.getItems().addAll("Documento", "Paquete");
+        cmbEstado.getItems().addAll("Recibido", "En ruta", "Entregado");
+        cmbEstado.setValue("Recibido");
+    }
+
+    // 2. Recibe el envío si se va a editar y llena el formulario
     public void initData(Envio envio){
         this.envioActual = envio;
         if(envio != null){
             txtCodigo.setText(envio.getCodigo());
-            txtCodigo.setDisable(true);
             txtClienteRemitente.setText(envio.getClienteRemitente());
-            txtClienteRemitente.setDisable(true);
-            txtTelefono.setDisable(true);
-            txtTipoEnvio.setText(envio.getTipoEnvio());
+            cmbTipoEnvio.setValue(envio.getTipoEnvio());
             txtCostoBase.setText(String.valueOf(envio.getCostoBase()));
+            cmbEstado.setValue(envio.getEstado());
         }
     }
 
     @FXML
     private void guardarEnvio(){
         String codigo = txtCodigo.getText().trim();
-        String clienteRemitente = txtClienteRemitente.getText().trim();
-        String tipoEnvio = txtTipoEnvio.getText().trim();
-        String costoBaseTexto = txtCostoBase.getText().trim();
+        String nombreCliente = txtClienteRemitente.getText().trim();
         String telefono = txtTelefono.getText().trim();
+        String tipoEnvio = cmbTipoEnvio.getValue();
+        String costoBaseTexto = txtCostoBase.getText().trim();
 
-
+        // 1. Validaciones
         if(!codigoValido(codigo)) {
             lblMensaje.setText("El código debe tener el formato ENV-0001");
             return;
         }
-        if(clienteRemitente.isEmpty()) {
+        if(nombreCliente.isEmpty()) {
             lblMensaje.setText("El cliente remitente es obligatorio");
             return;
         }
-        if(tipoEnvio.isEmpty()) {
-            lblMensaje.setText("El tipo de envío es obligatorio");
+        if(tipoEnvio == null) {
+            lblMensaje.setText("Debe seleccionar el tipo de envío");
             return;
         }
         int costoBase;
         try{
             costoBase = Integer.parseInt(costoBaseTexto);
             if(costoBase <= 0){
-                lblMensaje.setText("El valor debe ser mayor que cero");
+                lblMensaje.setText("El costo debe ser mayor que cero");
                 return;
             }
         }catch(NumberFormatException e){
-            lblMensaje.setText("El valor debe ser numérico");
+            lblMensaje.setText("El costo debe ser numérico");
             return;
         }
 
-
+        // 2. Guardar: nuevo o editado
         if(envioActual == null) {
+            // Teléfono: solo se pide al registrar un envío nuevo
             if(telefono.length() != 9) {
                 lblMensaje.setText("El teléfono debe tener 9 dígitos");
                 return;
@@ -75,16 +86,32 @@ public class FormController {
                 lblMensaje.setText("El teléfono debe ser numérico");
                 return;
             }
-            EnvioRepository.agregar(new Envio(codigo, clienteRemitente, tipoEnvio, costoBase), telefono);
+            // Un envío nuevo siempre parte en Recibido
+            Cliente cliente = new Cliente(0, nombreCliente, telefono);
+            Envio nuevo = new Envio(codigo, cliente, tipoEnvio, costoBase, "Recibido");
+            if(!EnvioRepository.agregar(nuevo)){
+                lblMensaje.setText("No se pudo guardar (¿el código ya existe?)");
+                return;
+            }
         }else{
+            // El código y el cliente no se pueden modificar
+            if(!codigo.equals(envioActual.getCodigo())){
+                lblMensaje.setText("El código no se puede modificar");
+                return;
+            }
+            if(!nombreCliente.equals(envioActual.getClienteRemitente())){
+                lblMensaje.setText("El cliente no se puede modificar");
+                return;
+            }
             envioActual.setTipoEnvio(tipoEnvio);
             envioActual.setCostoBase(costoBase);
+            envioActual.setEstado(cmbEstado.getValue());
             EnvioRepository.actualizar(envioActual);
         }
         AppNavigator.showView("lista-view.fxml","Listado de Envios");
     }
 
-
+    // 3. Revisa el formato ENV-0001
     private boolean codigoValido(String codigo){
         if(codigo.length() != 8){
             return false;
