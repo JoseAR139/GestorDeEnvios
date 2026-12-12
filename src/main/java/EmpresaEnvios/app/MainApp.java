@@ -11,7 +11,7 @@ public class MainApp extends Application{
     @Override
     public void start(Stage primaryStage){
         AppNavigator.setStage(primaryStage);
-        AppNavigator.showView("lista-view.fxml","Listado de clinica");
+        AppNavigator.showView("lista-view.fxml","Listado de Envios");
     }
     @Override
     public void stop(){
