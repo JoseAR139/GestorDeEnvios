@@ -22,6 +22,7 @@ public class ListaController {
     @FXML private TableColumn<Envio,String> colTipoEnvio;
     @FXML private TableColumn<Envio,String> colEstado;
     @FXML private TableColumn<Envio,Integer> colCostoBase;
+    @FXML private TableColumn<Envio,Integer> colCostoFinal;
     @FXML private Label lblMensaje;
 
     // Lista con todos los envíos leídos de la base de datos
@@ -37,6 +38,7 @@ public class ListaController {
         colTipoEnvio.setCellValueFactory(new PropertyValueFactory<>("tipoEnvio"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         colCostoBase.setCellValueFactory(new PropertyValueFactory<>("costoBase"));
+        colCostoFinal.setCellValueFactory(new PropertyValueFactory<>("costoFinal"));
 
         todos = EnvioRepository.getEnvios();
         tablaEnvio.setItems(todos);
