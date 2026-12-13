@@ -1,6 +1,6 @@
 package EmpresaEnvios.model;
 
-public class Envio extends ValorEnvio {
+public class Envio extends ValorEnvio implements Calculable {
     private String codigo;
     private Cliente cliente;
     private String tipoEnvio;
@@ -22,8 +22,18 @@ public class Envio extends ValorEnvio {
     public String getClienteRemitente() { return cliente.getNombre(); }
 
     public String getTipoEnvio() { return tipoEnvio; }
-    public void setTipoEnvio(String tipoEnvio) { this.tipoEnvio = tipoEnvio; }
 
     public String getEstado() { return estado; }
-    public void setEstado(String estado) { this.estado = estado; }
+
+    // Contrato de la interfaz Calculable: aquí es el costo base
+    // y cada tipo de envío lo redefine
+    @Override
+    public int calcularCosto() {
+        return getCostoBase();
+    }
+
+    // La tabla usa este método para mostrar el costo final
+    public int getCostoFinal() {
+        return calcularCosto();
+    }
 }
