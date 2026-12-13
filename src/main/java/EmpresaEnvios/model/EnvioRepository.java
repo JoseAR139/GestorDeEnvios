@@ -21,13 +21,17 @@ public class EnvioRepository {
                         rs.getString("nombre"),
                         rs.getString("telefono")
                 );
-                envios.add(new Envio(
-                        rs.getString("codigo"),
-                        cliente,
-                        rs.getString("tipo"),
-                        rs.getInt("costo_base"),
-                        rs.getString("estado")
-                ));
+                String codigo = rs.getString("codigo");
+                String tipo = rs.getString("tipo");
+                int costoBase = rs.getInt("costo_base");
+                String estado = rs.getString("estado");
+
+                // Según el tipo se crea un Documento o un Paquete
+                if(tipo.equals("Documento")){
+                    envios.add(new Documento(codigo, cliente, tipo, costoBase, estado));
+                }else{
+                    envios.add(new Paquete(codigo, cliente, tipo, costoBase, estado));
+                }
             }
         }catch (SQLException e){
             e.printStackTrace();
