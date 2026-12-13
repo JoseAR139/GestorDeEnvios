@@ -6,8 +6,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import EmpresaEnvios.app.AppNavigator;
 import EmpresaEnvios.model.Cliente;
+import EmpresaEnvios.model.Documento;
 import EmpresaEnvios.model.Envio;
 import EmpresaEnvios.model.EnvioRepository;
+import EmpresaEnvios.model.Paquete;
 
 public class FormController {
     @FXML private TextField txtCodigo;
@@ -88,7 +90,7 @@ public class FormController {
             }
             // Un envío nuevo siempre parte en Recibido
             Cliente cliente = new Cliente(0, nombreCliente, telefono);
-            Envio nuevo = new Envio(codigo, cliente, tipoEnvio, costoBase, "Recibido");
+            Envio nuevo = crearEnvio(codigo, cliente, tipoEnvio, costoBase, "Recibido");
             if(!EnvioRepository.agregar(nuevo)){
                 lblMensaje.setText("No se pudo guardar (¿el código ya existe?)");
                 return;
@@ -103,15 +105,21 @@ public class FormController {
                 lblMensaje.setText("El cliente no se puede modificar");
                 return;
             }
-            envioActual.setTipoEnvio(tipoEnvio);
-            envioActual.setCostoBase(costoBase);
-            envioActual.setEstado(cmbEstado.getValue());
-            EnvioRepository.actualizar(envioActual);
+            Envio editado = crearEnvio(codigo, envioActual.getCliente(), tipoEnvio, costoBase, cmbEstado.getValue());
+            EnvioRepository.actualizar(editado);
         }
         AppNavigator.showView("lista-view.fxml","Listado de Envios");
     }
 
-    // 3. Revisa el formato ENV-0001
+    // 3. Crea un Documento o un Paquete según el tipo elegido
+    private Envio crearEnvio(String codigo, Cliente cliente, String tipoEnvio, int costoBase, String estado){
+        if(tipoEnvio.equals("Documento")){
+            return new Documento(codigo, cliente, tipoEnvio, costoBase, estado);
+        }
+        return new Paquete(codigo, cliente, tipoEnvio, costoBase, estado);
+    }
+
+    // 4. Revisa el formato ENV-0001
     private boolean codigoValido(String codigo){
         if(codigo.length() != 8){
             return false;
